@@ -11,7 +11,8 @@ Build a REST API with Node.js and Express to create, read, update and delete pro
 
 I created the project with `npm init -y` and installed Express with `npm install express`. I added `node_modules/` to `.gitignore` because npm can reinstall the dependencies.
 
-![Express installation and gitignore](screenshots/Screenshot%202026-12-18%20142904.webp)
+<img width="1917" height="967" alt="Screenshot 2026-12-18 142904" src="https://github.com/user-attachments/assets/dea7e9cd-4bf8-4b80-b5da-0bb5678c30a7" />
+
 
 ## 2. Express server
 
@@ -24,7 +25,8 @@ npm install
 node app.js
 ```
 
-![Express server configuration and project structure](screenshots/Screenshot%202026-12-18%20143008.webp)
+<img width="1917" height="752" alt="Screenshot 2026-12-18 143008" src="https://github.com/user-attachments/assets/42424aa6-16bc-4719-93ba-a047dec95d4d" />
+
 
 ## 3. Model
 
