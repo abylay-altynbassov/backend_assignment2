@@ -32,27 +32,32 @@ node app.js
 
 `models/profileModel.js` stores profiles in an array and assigns IDs. Each profile has its own skills array. The model looks up and changes the stored data. Restarting the server clears the data.
 
-![Profile model and ID lookup](screenshots/Screenshot%202026-12-18%20143106.png)
+<img width="1440" height="660" alt="Screenshot 2026-12-18 143106" src="https://github.com/user-attachments/assets/1d26e4d9-2220-47ab-8ba2-40a4f9f4ff67" />
 
-![Skill lookup in the model](screenshots/Screenshot%202026-12-18%20143139.png)
+
+<img width="1436" height="665" alt="Screenshot 2026-12-18 143139" src="https://github.com/user-attachments/assets/e28537b6-5259-4cd1-829d-1ee8187e920d" />
+
 
 ## 4. Controller
 
 `controllers/profileController.js` reads IDs from `req.params` and submitted fields from `req.body`. It calls the model and sends the result as JSON with the appropriate HTTP status.
 
-![Profile controller](screenshots/Screenshot%202026-12-18%20143258.png)
+<img width="1515" height="723" alt="Screenshot 2026-12-18 143258" src="https://github.com/user-attachments/assets/7475fca9-4c6c-46d7-82dc-c60918f1983f" />
+
 
 ## 5. Validation middleware
 
 `middleware/validation.js` checks the required profile fields, basic email format and skill name before POST and PUT requests reach the controller. Invalid input gets `400 Bad Request`. Valid input continues through `next()`.
 
-![Validation middleware](screenshots/Screenshot%202026-12-18%20143325.png)
+<img width="1516" height="731" alt="Screenshot 2026-12-18 143325" src="https://github.com/user-attachments/assets/8a6cc040-bd06-4e03-9646-833a94584eb9" />
+
 
 ## 6. Modular routing
 
 `routes/profileRoutes.js` uses `express.Router()` to connect each HTTP method and path to its controller. `app.js` mounts the router at `/api/profiles`.
 
-![Modular profile and skill routes](screenshots/Screenshot%202026-12-18%20143346.png)
+<img width="1512" height="722" alt="Screenshot 2026-12-18 143346" src="https://github.com/user-attachments/assets/e3cfdc64-9edb-4dd3-99cf-393cd2e987e8" />
+
 
 ## API endpoints
 
@@ -77,109 +82,126 @@ Base URL is `http://localhost:3000`. Replace `:id` and `:skillId` with the IDs r
 
 POST returned `201 Created` and assigned the profile ID `1`.
 
-![Create profile in Postman](screenshots/Screenshot%202026-12-18%20143944.webp)
+<img width="1105" height="880" alt="Screenshot 2026-12-18 143944" src="https://github.com/user-attachments/assets/23eea6c4-0f11-486c-8fc0-2707fbb16f80" />
+
 
 ### List profiles
 
 GET returned `200 OK` with an array containing the new profile.
 
-![List profiles in Postman](screenshots/Screenshot%202026-12-18%20144105.webp)
+<img width="1116" height="826" alt="Screenshot 2026-12-18 144105" src="https://github.com/user-attachments/assets/dd7a0292-c176-4169-8189-f168f81bca9f" />
+
 
 ### Get one profile
 
 GET by ID returned `200 OK` with profile `1`.
 
-![Get one profile in Postman](screenshots/Screenshot%202026-12-18%20144338.png)
+<img width="1142" height="756" alt="Screenshot 2026-12-18 144338" src="https://github.com/user-attachments/assets/04353b74-6b99-411c-9725-2d4f1ac5c9c7" />
+
 
 ### Update the profile
 
 PUT returned `200 OK`. The professional title changed to Java Backend Developer and the profile kept the same ID.
 
-![Update profile in Postman](screenshots/Screenshot%202026-12-18%20144436.png)
+<img width="1098" height="835" alt="Screenshot 2026-12-18 144436" src="https://github.com/user-attachments/assets/a9bc3c1c-7a38-43cf-89a8-05609db479b6" />
+
 
 ### Add a skill
 
 POST returned `201 Created` and added Java with ID `2`.
 
-![Add skill in Postman](screenshots/Screenshot%202026-12-18%20144559.webp)
+<img width="1085" height="595" alt="Screenshot 2026-12-18 144559" src="https://github.com/user-attachments/assets/e45d65b4-99e3-4bcb-bb69-5b0bcd71fc02" />
+
 
 ### List skills
 
 GET returned `200 OK` with an array containing Java.
 
-![List skills in Postman](screenshots/Screenshot%202026-12-18%20144714.webp)
+<img width="1103" height="897" alt="Screenshot 2026-12-18 144714" src="https://github.com/user-attachments/assets/4cfc0ae4-04ac-4299-9e6f-92b096b677ba" />
+
 
 ### Get one skill
 
 GET by skill ID returned `200 OK` with the Java skill.
 
-![Get one skill in Postman](screenshots/Screenshot%202026-12-18%20144753.webp)
+<img width="1095" height="897" alt="Screenshot 2026-12-18 144753" src="https://github.com/user-attachments/assets/ab4c7521-e437-43a4-bc83-302074df939e" />
+
 
 ### Update the skill
 
 PUT returned `200 OK` and changed the skill name from Java to Spring Boot.
 
-![Update skill in Postman](screenshots/Screenshot%202026-12-18%20144910.webp)
+<img width="1083" height="748" alt="Screenshot 2026-12-18 144910" src="https://github.com/user-attachments/assets/2c992468-78e9-4944-9677-91f84068ecd6" />
+
 
 ### Reject missing profile fields
 
 Sending only `name` returned `400 Bad Request` with `All profile fields are required`.
 
-![Missing profile fields in Postman](screenshots/Screenshot%202026-12-18%20150511.webp)
+<img width="1096" height="827" alt="Screenshot 2026-12-18 150511" src="https://github.com/user-attachments/assets/6165ec59-a5c5-4809-9718-06d682581828" />
+
 
 ### Reject an invalid email
 
 An update with an invalid email returned `400 Bad Request` with `Invalid email`.
 
-![Invalid email in Postman](screenshots/Screenshot%202026-12-18%20150555.webp)
+<img width="1097" height="915" alt="Screenshot 2026-12-18 150555" src="https://github.com/user-attachments/assets/25e71510-b944-457d-afdc-62e8c499753a" />
+
 
 ### Reject an empty skill name
 
 An empty skill name returned `400 Bad Request` with `Skill name is required`.
 
-![Empty skill name in Postman](screenshots/Screenshot%202026-12-18%20150625.webp)
+<img width="1107" height="808" alt="Screenshot 2026-12-18 150625" src="https://github.com/user-attachments/assets/46f1810a-0dc7-4e46-b076-7991496cd361" />
+
 
 ### Reject malformed JSON
 
 A request body missing its closing brace returned `400 Bad Request` with `Invalid JSON`.
 
-![Malformed JSON in Postman](screenshots/Screenshot%202026-12-18%20150654.webp)
+<img width="1097" height="656" alt="Screenshot 2026-12-18 150654" src="https://github.com/user-attachments/assets/765c2af6-6fc6-49f6-9ca1-255f43d51f99" />
 
 ### Handle an unknown route
 
 GET `/api/unknown` returned `404 Not Found` with `Route not found`.
 
-![Unknown route in Postman](screenshots/Screenshot%202026-12-18%20150722.webp)
+<img width="1085" height="712" alt="Screenshot 2026-12-18 150722" src="https://github.com/user-attachments/assets/0d9a6d70-9949-49d1-ab7c-30d0d2496b27" />
+
 
 ### Delete the skill
 
 DELETE returned `200 OK` with `Skill deleted`.
 
-![Delete skill in Postman](screenshots/Screenshot%202026-12-18%20150750.webp)
+<img width="1092" height="675" alt="Screenshot 2026-12-18 150750" src="https://github.com/user-attachments/assets/524278d3-7500-4c47-b9a1-854b4553bc6d" />
+
 
 ### Verify the skill was deleted
 
 GET for the same skill returned `404 Not Found` with `Skill not found`.
 
-![Deleted skill lookup in Postman](screenshots/Screenshot%202026-12-18%20150832.webp)
+<img width="1098" height="650" alt="Screenshot 2026-12-18 150832" src="https://github.com/user-attachments/assets/42eaccf6-d4ee-411f-8242-62dc33b37775" />
+
 
 ### Delete the profile
 
 DELETE returned `200 OK` with `Profile deleted`.
 
-![Delete profile in Postman](screenshots/Screenshot%202026-12-18%20150857.webp)
+<img width="1105" height="667" alt="Screenshot 2026-12-18 150857" src="https://github.com/user-attachments/assets/a2c6e005-b0c4-49f2-97b3-f2ffdfc725e8" />
+
 
 ### Verify the profile was deleted
 
 GET for the same profile returned `404 Not Found` with `Profile not found`.
 
-![Deleted profile lookup in Postman](screenshots/Screenshot%202026-12-18%20150916.webp)
+<img width="1098" height="717" alt="Screenshot 2026-12-18 150916" src="https://github.com/user-attachments/assets/0eb1ecec-22e8-47b2-8ad5-0a5fd3ea3794" />
+
 
 ### Handle an unexpected server error
 
 I temporarily made `findAll()` throw an error to test the centralized handler. GET `/api/profiles` returned `500 Internal Server Error` with `Server error`.
 
-![Server error in Postman](screenshots/Screenshot%202026-12-18%20151137.webp)
+<img width="1077" height="676" alt="Screenshot 2026-12-18 151137" src="https://github.com/user-attachments/assets/223a9426-f221-47db-8da4-eaad67e0f1b9" />
+
 
 ## Summary
 
